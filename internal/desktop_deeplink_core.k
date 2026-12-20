@@ -1,4 +1,4 @@
-namespace core;
+namespace desktop_deeplink_core;
 
 fn has_kense_scheme(url: const u8[:]) -> bool {
     let p: const u8[:] = "kense://";

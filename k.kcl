@@ -1,6 +1,6 @@
 package {
     name = "desktop_deeplink"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1328 K 应用链接分发 (用户界面 / 桌面应用)"

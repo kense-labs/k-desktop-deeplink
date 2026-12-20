@@ -1,7 +1,7 @@
 namespace desktop_deeplink;
 
 import std;
-import .internal.core;
+import .internal.desktop_deeplink_core;
 
 struct RouteResult {
     ok:       bool = false,
@@ -19,7 +19,7 @@ fn deeplink_diagnostic(rc: i64) -> const u8[:] {
 
 // route_id: 1=open, 2=settings, 3=share
 fn route_url(url: const u8[:]) -> RouteResult {
-    if !core::has_kense_scheme(url) {
+    if !desktop_deeplink_core::has_kense_scheme(url) {
         return RouteResult { ok: false, rc: 1, .. };
     }
     let rest = url[8..url.len];
