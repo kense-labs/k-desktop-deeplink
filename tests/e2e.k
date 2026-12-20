@@ -11,5 +11,9 @@ fn main() {
 
     let unk = desktop_deeplink::route_url("kense://nope");
     assert(!unk.ok && unk.rc == 2);
+    assert(desktop_deeplink::deeplink_diagnostic(0) == "ok");
+    assert(desktop_deeplink::deeplink_diagnostic(1) == "unsupported_url_scheme");
+    assert(desktop_deeplink::deeplink_diagnostic(2) == "unknown_deeplink_route");
+    assert(desktop_deeplink::deeplink_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
