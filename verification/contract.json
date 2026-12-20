@@ -2,7 +2,7 @@
   "scope": "桌面自定义协议深链接路由器，校验 `kense://` 协议前缀并解析目标动作路径，拒绝非法协议或空路由。",
   "domain": "多种合法/非法深链接 URL 样本共 32 组路由分发验证。",
   "mutant": [
-    "    if !core::has_kense_scheme(url) {",
-    "    if false {"
+    "    if rest == \"settings\" { return RouteResult { ok: true, rc: 0, route_id: 2, path_len: rest.len }; }",
+    "    if rest == \"settings\" { return RouteResult { ok: true, rc: 0, route_id: 9, path_len: rest.len }; }"
   ]
 }
