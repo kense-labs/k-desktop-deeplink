@@ -10,7 +10,7 @@ struct RouteResult {
     path_len: i64  = 0,
 }
 
-fn deeplink_diagnostic(rc: i64) -> const u8[:] {
+inline fn deeplink_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_url_scheme"; }
     if rc == 2 { return "unknown_deeplink_route"; }
@@ -18,8 +18,8 @@ fn deeplink_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // route_id: 1=open, 2=settings, 3=share
-fn route_url(url: const u8[:]) -> RouteResult {
-    if !desktop_deeplink_core::has_kense_scheme(url) {
+inline fn route_url(url: const u8[:]) -> RouteResult {
+    if url.len <= 8 || !desktop_deeplink_core::has_kense_scheme(url) {
         return RouteResult { ok: false, rc: 1, .. };
     }
     let rest = url[8..url.len];
